@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class SlideIndexedStack extends StatefulWidget {
   /// Creates An Indexed Stack with Customizable Slide Animation.
