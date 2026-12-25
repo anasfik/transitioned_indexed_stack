@@ -1,0 +1,38 @@
+name: SDK compatibility
+
+on:
+  pull_request:
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - 'example/pubspec.yaml'
+      - '.github/workflows/sdk_compatibility.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        flutter: ['3.3.0', '3.50.3']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install Flutter
+        uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          flutter-version: '${{ matrix.flutter }}'
+          channel: stable
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos lib
+      - run: flutter analyze --no-fatal-infos test
+      - run: flutter test
+      - name: Resolve the consuming example app
+        run: flutter pub get
+        working-directory: example

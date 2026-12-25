@@ -245,3 +245,10 @@ ShakeIndexedStack(
 | `shakeFrequency` | THis represents the shake frequency                                            | `double`   |
 | `curve`          | The Animation Curve                                                            | `Curve`    |
 | `duration`       | The Animation duration ( need a hot restart to see changes )                   | `Duration` |
+
+## SDK compatibility
+
+See the [SDK compatibility and validation guide](docs/sdk_compatibility.md) for
+supported SDK constraints, the Flutter 3.3 minimum and modern Flutter test
+matrix, and the distinction between published-version analysis and runtime
+validation before release.

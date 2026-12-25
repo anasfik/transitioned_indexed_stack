@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class ShakeIndexedStack extends StatefulWidget {
   /// Creates An Indexed Stack with Shake Animation.
