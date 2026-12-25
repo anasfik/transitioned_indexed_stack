@@ -7,7 +7,8 @@ const _first = ValueKey<String>('first');
 const _second = ValueKey<String>('second');
 const _third = ValueKey<String>('third');
 
-Widget _host(int? index, List<Widget> children, {Duration duration = _duration}) {
+Widget _host(int? index, List<Widget> children,
+    {Duration duration = _duration}) {
   return Directionality(
     textDirection: TextDirection.ltr,
     child: Center(
@@ -36,7 +37,8 @@ const _pages = <Widget>[
 ];
 
 void main() {
-  testWidgets('cross-fades outgoing and incoming pages together', (tester) async {
+  testWidgets('cross-fades outgoing and incoming pages together',
+      (tester) async {
     await tester.pumpWidget(_host(0, _pages));
     expect(_opacity(tester, _first), 1);
     expect(_opacity(tester, _second), 0);
@@ -71,7 +73,8 @@ void main() {
     expect(_opacity(tester, _third), 1);
   });
 
-  testWidgets('preserves keyed state and the largest child size', (tester) async {
+  testWidgets('preserves keyed state and the largest child size',
+      (tester) async {
     final first = GlobalKey<_CounterState>();
     final second = GlobalKey<_CounterState>();
     final pages = <Widget>[
@@ -147,6 +150,7 @@ void main() {
     expect(secondNode.canRequestFocus, isTrue);
     expect(find.bySemanticsLabel('First page'), findsNothing);
     expect(find.bySemanticsLabel('Second page'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('supports null index and empty children', (tester) async {
