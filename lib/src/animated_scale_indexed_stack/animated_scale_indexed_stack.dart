@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class ScaleIndexedStack extends StatefulWidget {
   /// Creates An Indexed Stack with Scale Animation.
