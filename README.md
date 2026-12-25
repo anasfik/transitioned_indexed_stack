@@ -5,6 +5,7 @@ This Package helps You Making Animated Transitions between IndexedStack children
 # What it offers
 
 - Fade Indexed Stack
+- CrossFade Indexed Stack
 - Scale Indexed Stack
 - Slide Indexed Stack
   - Slide Up IndexedStack
@@ -63,6 +64,37 @@ All widgets offered by this package have the same properties as the pre-built Fl
 
   <hr>
   
+## CrossFade Indexed Stack
+
+`CrossFadeIndexedStack` is an opt-in alternative to `FadeIndexedStack` that
+fades the outgoing page out while the incoming page fades in. Existing
+`FadeIndexedStack` behaviour is unchanged.
+
+```dart
+CrossFadeIndexedStack(
+  index: selectedIndex,
+  duration: const Duration(milliseconds: 250),
+  curve: Curves.easeInOut,
+  children: const [
+    Center(child: Text('First page')),
+    Center(child: Text('Second page')),
+    Center(child: Text('Third page')),
+  ],
+)
+```
+
+The initially selected page is visible immediately; subsequent index changes
+animate between current opacities so rapid navigation does not restart a
+partially visible page from zero. Pages retain their state and contribute to
+stack size while hidden. Only the selected page handles taps, keyboard focus
+and accessibility semantics. Pass `index: null` to fade all pages out, or
+`Duration.zero` for an immediate switch.
+
+The widget accepts the same `children`, `index`, `sizing`, `alignment` and
+`textDirection` properties as the other transitioned stacks. Use keys to
+preserve identity when reordering pages. Use non-positioned page children;
+positioned elements can be nested in a Stack inside a page.
+
 ## Scale Indexed Stack
   ### Showcase :
   <p align="center"><img  height='560' src="https://imgur.com/sTLCdoh.gif" /></p>
